@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>Drive Image Preview Fix</title>
+  <style>
+    body {
+      width: 290px;
+      padding: 16px;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      color: #202124;
+    }
+    h1 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    #download {
+      background: #185abc;
+      color: white;
+      border: 0;
+      border-radius: 5px;
+    }
+    #status {
+      min-height: 22px;
+    }
+  </style>
+  <h1>Drive Image Preview Fix</h1>
+  <p>
+    Automatic recovery is active. Diagnostics are saved locally with sensitive
+    URL identifiers redacted.
+  </p>
+  <button id="download">Download Diagnostics</button>
+  <button id="clear">Clear Logs</button>
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Google Drive Image Preview Fix",
+  "version": "0.1.1",
+  "minimum_chrome_version": "109",
+  "description": "Attempts to recover failed Drive image previews with local diagnostics.",
+  "permissions": ["storage", "webRequest", "webNavigation"],
+  "host_permissions": [
+    "https://drive.google.com/*",
+    "https://work.fife.usercontent.google.com/*",
+    "https://lh3.googleusercontent.com/*",
+    "https://accounts.google.com/*",
+    "https://www.google.com/accounts/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*",
+        "https://lh3.googleusercontent.com/rd-drive-viewer/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
